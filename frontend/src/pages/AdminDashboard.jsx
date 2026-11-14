@@ -1,13 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { api } from '../api.js'
-import { useAuth } from '../auth.jsx'
 import { formatDate } from '../format.js'
 import QrModal from '../components/QrModal.jsx'
 
 const EMPTY_FORM = { fullName: '', username: '', email: '' }
 
 export default function AdminDashboard() {
-  const { user, logout } = useAuth()
   const [users, setUsers] = useState([])
   const [loadingList, setLoadingList] = useState(true)
   const [listError, setListError] = useState('')
@@ -81,19 +79,9 @@ export default function AdminDashboard() {
 
   const activeCount = users.filter((u) => u.enabled).length
 
+  // The top bar (brand, navigation, sign out) comes from the shared Shell layout.
   return (
-    <div className="page">
-      <header className="topbar">
-        <div className="brand">
-          <span className="brand-mark">QR</span>
-          <strong>QR Login Admin</strong>
-        </div>
-        <div className="topbar-right">
-          <span className="muted small">Signed in as <strong>{user.fullName}</strong></span>
-          <button className="btn btn-ghost" onClick={logout}>Sign out</button>
-        </div>
-      </header>
-
+    <>
       <main className="container">
         <div className="stats">
           <div className="stat"><span>{users.length}</span>QR accounts</div>
@@ -166,7 +154,7 @@ export default function AdminDashboard() {
       </main>
 
       {qrResult && <QrModal data={qrResult.data} title={qrResult.title} onClose={() => setQrResult(null)} />}
-    </div>
+    </>
   )
 }
 

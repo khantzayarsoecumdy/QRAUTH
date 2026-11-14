@@ -5,7 +5,7 @@ export default function UserHome() {
   const { user, logout } = useAuth()
 
   return (
-    <div className="center-screen">
+    <main className="container">
       <div className="card profile-card">
         <div className="avatar">{initials(user.fullName)}</div>
         <h1>Hello, {user.fullName}!</h1>
@@ -24,6 +24,6 @@ export default function UserHome() {
 
         <button className="btn btn-secondary btn-block" onClick={logout}>Sign out</button>
       </div>
-    </div>
+    </main>
   )
 }

@@ -27,3 +27,6 @@ app:
     full-name: Super Admin
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,https://localhost:5173}
+  menu:
+    # Adds a sample menu on a fresh database (no categories and no orders yet).
+    seed-sample: ${MENU_SEED_SAMPLE:true}
