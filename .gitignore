@@ -1,0 +1,23 @@
+# Backend
+backend/target/
+backend/data/
+backend/uploads/
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.mobile
+mobile/node_modules/
+mobile/.expo/
+mobile/.env
+mobile/android/
+mobile/ios/
+mobile/dist/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

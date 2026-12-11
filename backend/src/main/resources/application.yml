@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: qr-login
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  datasource:
+    # File-based H2 so accounts survive restarts. Use the "mysql" profile for MySQL.
+    url: jdbc:h2:file:./data/qrlogin
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    # HMAC secret, at least 32 characters. If empty, a random secret is generated
+    # at startup (everyone is logged out on every restart). Set JWT_SECRET in production.
+    secret: ${JWT_SECRET:}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+  super-admin:
+    # Created on first startup if no super admin exists. Change the password!
+    username: ${SUPER_ADMIN_USERNAME:superadmin}
+    password: ${SUPER_ADMIN_PASSWORD:Admin@123}
+    full-name: Super Admin
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,https://localhost:5173}
+  menu:
+    # Adds a sample menu on a fresh database (no categories and no orders yet).
+    seed-sample: ${MENU_SEED_SAMPLE:true}
+    image-dir: ${MENU_IMAGE_DIR:./uploads/menu}
+    discount-zone: ${MENU_DISCOUNT_TIME_ZONE:Asia/Yangon}
